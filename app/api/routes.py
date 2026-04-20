@@ -19,10 +19,14 @@ def get_status():
     return {
         "status": "ok",
         "mode": "openai" if settings.use_openai() else "local",
+        "summary_provider": settings.summary_provider(),
         "whisper_model": settings.WHISPER_MODEL,
         "summary_model": settings.SUMMARY_MODEL,
+        "groq_summary_model": settings.GROQ_SUMMARY_MODEL,
         "openai_key_set": bool(settings.OPENAI_API_KEY),
+        "groq_key_set": bool(settings.GROQ_API_KEY),
         "use_openai_flag": settings.USE_OPENAI,
+        "use_groq_flag": settings.USE_GROQ,
     }
 
 
